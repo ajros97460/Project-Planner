@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 from planner.utils import generate_tasks
 from rest_framework.response import Response
 from django.db import transaction
+from .paginations import CustomPagination
 
 # Create your views here.
 
@@ -18,6 +19,8 @@ class ProjectListCreateView(ListCreateAPIView) :
   queryset = Project.objects.filter(active_status = True)       # to show only active records
 
   serializer_class = ProjectSerializers
+
+  pagination_class = CustomPagination
 
   authentication_classes = [JWTAuthentication]
 
@@ -76,6 +79,8 @@ class AssignedProjectListCreateView(ListCreateAPIView) :
   serializer_class = AssignedProjectSerializer
 
   authentication_classes = [JWTAuthentication]
+
+  pagination_class = CustomPagination
 
   def get_permissions(self):
 
@@ -160,6 +165,8 @@ class AssignedProjectRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView) :
 
 
 class TaskListCreateView(ListCreateAPIView) :
+
+  pagination_class = CustomPagination
 
   serializer_class = TaskSerializer
 
